@@ -1,0 +1,4 @@
+talabat_arabert_model/
+*.csv
+mlflow.db
+__pycache__/
