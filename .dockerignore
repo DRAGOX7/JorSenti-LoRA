@@ -1,0 +1,13 @@
+.git
+.vscode
+__pycache__/
+*.csv
+scraper.ipynb
+mlflow.db
+
+# --- THE NEW GHOST DATA BLOCKERS ---
+mlruns/
+venv/
+.venv/
+env/
+.env/

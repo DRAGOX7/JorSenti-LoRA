@@ -1,41 +1,46 @@
-# 🍔 Talabat Sentiment Analyzer: Context-Aware NLP for Levantine Arabic
+# 🍔 Context-Aware Sentiment Analysis of Levantine Arabic Delivery Reviews
 
-![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)
-![PyTorch](https://img.shields.io/badge/PyTorch-Deep%20Learning-ee4c2c.svg)
-![Transformers](https://img.shields.io/badge/HuggingFace-Transformers-yellow.svg)
-![MLflow](https://img.shields.io/badge/MLflow-Tracking-0194E2.svg)
-![Streamlit](https://img.shields.io/badge/Streamlit-Web%20App-FF4B4B.svg)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Azure_App_Service-0078D4?style=for-the-badge&logo=microsoft-azure)](https://talabat-ai-abdullah.azurewebsites.net)
+[![Python](https://img.shields.io/badge/Python-3.9-3776AB?style=for-the-badge&logo=python&logoColor=white)]()
+[![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)]()
+[![Docker](https://img.shields.io/badge/Docker-Optimized-2496ED?style=for-the-badge&logo=docker&logoColor=white)]()
 
-## 📌 Project Overview
+An end-to-end MLOps pipeline and web application that classifies dialect-heavy Levantine Arabic food delivery reviews into Positive, Neutral, and Negative sentiments. This project fine-tunes a state-of-the-art Transformer model to solve the complex contextual bias of Arabic adjectives (e.g., understanding that "cold" is a negative complaint for a burger, but a positive compliment for a soda).
 
-Automating customer feedback analysis for regional food delivery platforms is incredibly challenging due to heavy reliance on dialect, slang, and emojis. Furthermore, standard algorithms struggle with contextual food descriptors (e.g., "cold" is negative for a burger, but positive for ice cream).
+## 🚀 Live Web Application
 
-This project tackles these challenges by fine-tuning a State-of-the-Art **AraBERT Transformer** to accurately classify Levantine Arabic delivery reviews into Positive, Neutral, and Negative sentiments.
+The model is containerized and currently hosted live on Microsoft Azure.
+**[Click here to test the AraBERT Neural Network](https://talabat-ai-abdullah.azurewebsites.net)**
 
-## ⚙️ Methodology & Tech Stack
+## 🧠 The Architecture & MLOps Pipeline
 
-1. **Data Collection:** Custom-scraped 30,000 recent reviews directly from Talabat restaurant pages to ensure real-world slang accuracy.
-2. **Baseline Modeling:** Established a baseline using traditional `Logistic Regression + TF-IDF` (F1-Score: 0.75).
-3. **Deep Learning Upgrade:** Migrated to Neural Networks by fine-tuning `aubmindlab/bert-base-arabertv02-twitter` using **PyTorch** and Hugging Face.
-4. **Data-Centric AI (Targeted Augmentation):** Discovered a heavy statistical bias where the model flagged cold desserts as negative. Engineered a fix by generating and injecting 300 synthetic "Cold & Positive" reviews to remap the Transformer's attention mechanism.
-5. **Experiment Tracking:** Used **MLflow** to locally log parameters, architectures, and metrics across all runs.
-6. **Deployment:** Wrapped the final inference model in a local **Streamlit** web application for real-time user testing.
+This project moves beyond standard Jupyter Notebooks, implementing a full production-ready architecture:
 
-## 📊 Results & Performance
+1. **Data Collection:** Built a custom Python scraper to extract 30,000+ live customer reviews and ratings directly from regional Talabat restaurant pages to capture real-world slang and emojis.
+2. **Deep Learning (AraBERT):** Fine-tuned `aubmindlab/bert-base-arabertv02-twitter` using PyTorch to capture sequential linguistic context and nuances of the Levantine dialect.
+3. **Experiment Tracking:** Utilized **MLflow** to log training loops, hyperparameter tuning, and evaluation metrics (Accuracy, F1-Score).
+4. **Container Optimization:** Engineered a highly-optimized **Docker** image. Through strict `.dockerignore` enforcement and CPU-only PyTorch layer caching, the container footprint was successfully reduced by 80% (from 15.07 GB down to 3.3 GB).
+5. **Cloud Deployment:** Pushed the optimized container to an Azure Container Registry and deployed it to a Linux Azure App Service for global, real-time accessibility via a **Streamlit** frontend.
 
-By scaling the dataset and moving to a contextual Transformer architecture, the model achieved a massive performance jump, officially tracking a production-grade F1-Score.
+## 🛠️ Tech Stack
 
-| Model Architecture             | Dataset Size | Accuracy  | F1-Score  |
-| :----------------------------- | :----------- | :-------- | :-------- |
-| Logistic Regression (Baseline) | 5,000        | 0.790     | 0.750     |
-| AraBERT (V1)                   | 30,000       | 0.929     | 0.923     |
-| **AraBERT (Augmented Final)**  | **29,516**   | **0.958** | **0.956** |
+- **Machine Learning:** PyTorch, Transformers (Hugging Face), Scikit-Learn, Pandas
+- **Tracking & Ops:** MLflow, Docker
+- **Deployment:** Microsoft Azure (Container Registry, App Service), Streamlit
+- **Language:** Python 3.9
 
-## 🚀 How to Run Locally
+## 💻 Running the Application Locally
 
-### 1. Clone the Repository
+If you want to pull this repository and run the AI model on your local machine, ensure you have Docker Desktop installed and run the following commands:
 
 ```bash
-git clone [https://github.com/DRAGOX7/talabat-sentiment-analysis.git](https://github.com/DRAGOX7/talabat-sentiment-analysis.git)
+# 1. Clone the repository
+git clone [https://github.com/YOUR-USERNAME/talabat-sentiment-analysis.git](https://github.com/YOUR-USERNAME/talabat-sentiment-analysis.git)
 cd talabat-sentiment-analysis
+
+# 2. Build the optimized Docker container
+docker build --no-cache -t talabat-sentiment-app .
+
+# 3. Boot the local server
+docker run -p 8501:8501 talabat-sentiment-app
 ```

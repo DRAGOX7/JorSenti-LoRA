@@ -1,7 +1,4 @@
 pandas
-torch
 transformers
-scikit-learn
-mlflow
 streamlit
 accelerate
