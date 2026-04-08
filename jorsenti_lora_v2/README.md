@@ -62,11 +62,11 @@ Proof that our targeted data augmentation (Innovation #3) successfully rewired t
 * **Positive Context:** `عصير برتقال بارد يسرح عالقلب` (Cold orange juice) ➡️ **Positive** 🟢
 * **Positive Context:** `البوظة وصلت باردة وبتجنن` (Cold ice cream) ➡️ **Positive** 🟢
 
-<h1>Cold Fries</h1>h1> <img width="1919" height="869" alt="image" src="https://github.com/user-attachments/assets/3ddbebac-7683-4536-8350-26f798286bbb" />
+<h1>Cold Fries</h1>h <img width="1919" height="869" alt="image" src="https://github.com/user-attachments/assets/3ddbebac-7683-4536-8350-26f798286bbb" />
 
-<h2>Cold Juice</h2>h2><img width="1918" height="824" alt="image" src="https://github.com/user-attachments/assets/c2381cd5-3b02-4a03-87d2-d69c80a5cf9d" />
+<h1>Cold Juice</h1><img width="1918" height="824" alt="image" src="https://github.com/user-attachments/assets/c2381cd5-3b02-4a03-87d2-d69c80a5cf9d" />
 
-![Cold Ice Cream]<img width="1919" height="871" alt="Screenshot 2026-04-08 173218" src="https://github.com/user-attachments/assets/7977fc7a-4225-40d7-afe1-8af41b8c4836" />
+<h1>Cold Ice Cream<h1><img width="1919" height="871" alt="Screenshot 2026-04-08 173218" src="https://github.com/user-attachments/assets/7977fc7a-4225-40d7-afe1-8af41b8c4836" />
 
 
 ### Case Study 3: Rescuing the "Ammani Shrug" (Neutral Class)
@@ -75,8 +75,8 @@ Proving the success of our Scalpel Weighted Loss function. The model accurately 
 * **The Test:** `الاكل منيح بس السعر غالي شوي وما بشبع` (Food is good but expensive and not filling).
 * **The Result:** Correctly identified as Neutral across the board, proving the gradient penalty worked.
 
-![Neutral Example 1]<img width="1919" height="874" alt="Screenshot 2026-04-08 174447" src="https://github.com/user-attachments/assets/3662ee57-bd85-4c0d-845f-c20330080f4b" />
-![Neutral Example 2]<img width="1919" height="876" alt="Screenshot 2026-04-08 174344" src="https://github.com/user-attachments/assets/e46cf8c9-844b-4e5d-a785-fc3725f084db" />
+<h1>Neutral Example 1<h1><img width="1919" height="874" alt="Screenshot 2026-04-08 174447" src="https://github.com/user-attachments/assets/3662ee57-bd85-4c0d-845f-c20330080f4b" />
+<h1>Neutral Example 2</h1><img width="1919" height="876" alt="Screenshot 2026-04-08 174344" src="https://github.com/user-attachments/assets/e46cf8c9-844b-4e5d-a785-fc3725f084db" />
 
 ---
 
