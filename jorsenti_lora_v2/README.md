@@ -62,9 +62,9 @@ Proof that our targeted data augmentation (Innovation #3) successfully rewired t
 * **Positive Context:** `عصير برتقال بارد يسرح عالقلب` (Cold orange juice) ➡️ **Positive** 🟢
 * **Positive Context:** `البوظة وصلت باردة وبتجنن` (Cold ice cream) ➡️ **Positive** 🟢
 
-<<Cold Fries>><img width="1919" height="869" alt="image" src="https://github.com/user-attachments/assets/3ddbebac-7683-4536-8350-26f798286bbb" />
+Cold Fries <img width="1919" height="869" alt="image" src="https://github.com/user-attachments/assets/3ddbebac-7683-4536-8350-26f798286bbb" />
 
-<<Cold Juice>><img width="1918" height="824" alt="image" src="https://github.com/user-attachments/assets/c2381cd5-3b02-4a03-87d2-d69c80a5cf9d" />
+<h2>Cold Juice</h2>h2><img width="1918" height="824" alt="image" src="https://github.com/user-attachments/assets/c2381cd5-3b02-4a03-87d2-d69c80a5cf9d" />
 
 ![Cold Ice Cream]<img width="1919" height="871" alt="Screenshot 2026-04-08 173218" src="https://github.com/user-attachments/assets/7977fc7a-4225-40d7-afe1-8af41b8c4836" />
 
