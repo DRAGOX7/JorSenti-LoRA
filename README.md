@@ -103,3 +103,18 @@ conda activate torch_env
 # 3. Install dependencies & Launch
 pip install -r requirements.txt
 python -m streamlit run app.py
+```
+## Author
+
+**Abdullah AlJafari** — AI Student at JUST, Jordan
+AI & ML Engineer | Computer Vision | NLP | MLOps
+
+[![GitHub](https://img.shields.io/badge/GitHub-DRAGOX7-black)](https://github.com/DRAGOX7)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-blue)](https://linkedin.com/in/abdullah-aljafari-a32100352/)
+
+---
+
+## License
+
+MIT License — see [LICENSE](LICENSE) for details.
+
