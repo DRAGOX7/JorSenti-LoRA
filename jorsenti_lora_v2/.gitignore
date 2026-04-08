@@ -1,0 +1,19 @@
+# Ignore Model Weights & Checkpoints
+**/checkpoint-*
+*.safetensors
+*.pt
+*.bin
+talabat_sentiment_final/
+shami_lora_checkpoints/
+
+# Ignore Large Datasets
+*.csv
+
+# Ignore Local Databases
+mlflow.db
+mlruns/
+
+# Ignore Python Cache
+__pycache__/
+.ipynb_checkpoints/
+.vscode/
