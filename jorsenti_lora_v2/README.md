@@ -1,6 +1,27 @@
-🎯 JorSenti-LoRA (Version 2)Advanced Levantine Dialect Sentiment AnalysisProject Milestone: Research & Optimization PhaseDeveloped by: The Debuggers (Jordan University of Science & Technology)📋 OverviewJorSenti-LoRA is an end-to-end Machine Learning Operations (MLOps) pipeline and specialized sentiment diagnostic engine designed to handle the extreme linguistic complexities of the Jordanian/Ammani street dialect.Standard NLP models fundamentally fail when processing local slang, sarcasm, and "Neutral" sentiment bias. This project introduces a surgical approach to loss weighting and context awareness, proving that targeted Domain Adaptation can drastically outperform baseline foundational models on hyper-local retail and food delivery (Talabat) data.🛠️ Key Innovations & Engineering1. The "Scalpel" Strategy (Weighted Loss)Standard datasets for food delivery are heavily skewed toward Positive reviews, creating a "lazy" model that blindly guesses the majority class. To prevent the model from ignoring the Neutral class, we engineered a custom Weighted Cross-Entropy Loss function:Penalty Ratios: [Negative: 1.2, Neutral: 3.0, Positive: 0.8]The Result: This "Scalpel" approach forces the gradient descent to prioritize learning the nuanced features of the minority Neutral class, preventing a 0.00 F1-Score collapse.2. PEFT / LoRA ArchitectureInstead of full fine-tuning, we utilized Low-Rank Adaptation (LoRA) on the UBC-NLP/MARBERTv2 foundational base.Efficiency: Only ~1% of the total parameters were trained, bypassing heavy computational bottlenecks.Hardware: Optimized for seamless local execution and training on a consumer-grade NVIDIA RTX 4050 GPU.3. Context-Aware AugmentationWe identified a specific attention mechanism failure regarding temperature-sensitive items (the "Ice Cream vs. Pizza" bug). Baseline models flagged the word "بارد" (Cold) as universally Negative.The Fix: This version includes 500+ targeted synthetic rows injected into the pipeline to retrain the model's semantic routing, teaching it item-dependent context.🚀 Performance MetricsMetricBaseline (v1)JorSenti-LoRA (v2)Accuracy86.2%94.35%F1-Score84.1%93.87%Neutral Recall22.0%78.5%📸 Live Demonstrations & Edge Case AnalysisTo prove the efficacy of our engineering, we subjected the model to edge cases that traditionally break standard Arabic AI models.Case Study 1: The "Reverse Meaning" Ammani SlangIn Jordanian street slang, words that literally translate to violence, destruction, or negativity are actually used as high-tier compliments. Standard translation and base NLP models grade these as strictly Negative.The Test: يا زلمة الشاورما سفاحة (Literal: "The shawarma is a serial killer")The Result: JorSenti-LoRA successfully maps the Ammani semantic context, scoring it with High Positive Confidence.Case Study 2: Sarcasm DetectionSarcasm is the ultimate test for NLP because the vocabulary is positive but the human intent is negative.The Test: يسلم ايديكم عالاكل البارد، عنجد ريحتوني من النفخ عليه (Literal: "Bless your hands for the cold food, really saved me from blowing on it.")The Result: The model pierces through the fake praise and correctly identifies the core complaint, grading it as Negative.Case Study 3: The "Cold Context" ValidationProof that our targeted data augmentation (Innovation #3) successfully rewired the model's understanding of temperature modifiers.Negative Context: البطاطا باردة ومجلدة (Cold fries) ➡️ Negative 🔴Positive Context: عصير برتقال بارد (Cold orange juice) ➡️ Positive 🟢Case Study 4: Rescuing the "Ammani Shrug" (Neutral Class)Proving the success of our Scalpel Weighted Loss function. The model accurately identifies hard-to-impress, middle-ground reviews instead of artificially inflating its score by guessing Positive.The Test: عادي، يعني مو بطال (Normal, not bad).The Result: Correctly identified as Neutral, proving the gradient penalty worked.🏃 How to Run (Quick Start)Want to test the JorSenti-LoRA model locally? Follow these steps to reconstruct the environment and launch the live Streamlit interface.1. Clone & Setup:Ensure the talabat_augmented_scalpel weights folder is in your active directory.Bash# It is recommended to use a dedicated Conda environment
-conda create -n torch_env python=3.10
-conda activate torch_env
-2. Install Dependencies:Bashpip install -r ../requirements.txt
-3. Launch the Dashboard:Bashpython -m streamlit run app_v2.py
-The application will launch automatically in your default web browser at http://localhost:8501.Are you ready to commit this to your GitHub repository, or do you need to double-check that your screenshot filenames match the ones listed in the markdown?
+# Talabat Reviews Arabert
+
+Welcome to the Talabat Reviews Arabert repository! This repository contains models and datasets for analyzing user reviews in the Talabat food delivery application using the Arabert model.
+
+## Features
+- User-friendly interface for data analysis
+- Built-in models for sentiment analysis
+- Comprehensive documentation and examples
+
+## Installation
+To install the required packages, run:
+
+```bash
+pip install -r requirements.txt
+```
+
+## Usage
+This repository provides several examples on how to use the Arabert models for sentiment analysis. For detailed instructions, please refer to the examples provided in the `examples/` directory.
+
+## Contributing
+Contributions are welcome! Please fork this repository and submit a pull request with your proposed changes.
+
+## License
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## Contact
+For inquiries, please reach out to [contact@example.com](mailto:contact@example.com).
