@@ -45,39 +45,38 @@ We identified a specific attention mechanism failure regarding temperature-sensi
 ## 📸 Live Demonstrations & Edge Case Analysis
 To prove the efficacy of our engineering, we subjected the model to edge cases that traditionally break standard Arabic AI models. 
 
-### Case Study 1: The "Reverse Meaning" Ammani Slang
+### Case Study 1: The "Reverse Meaning" jordanian Slang
 In Jordanian street slang, words that literally translate to violence, destruction, or negativity are actually used as high-tier compliments. Standard translation and base NLP models grade these as strictly Negative.
-* **The Test:** `يا زلمة الشاورما سفاحة` (Literal: "The shawarma is a serial killer")
-* **The Result:** JorSenti-LoRA successfully maps the Ammani semantic context, scoring it with High Positive Confidence.
+* **The Test:** `يا زلمة الشاورما سفاحة، يسعد دين المطعم` (Literal: "The shawarma is a serial killer...")
+* **The Test:** `البرجر قطاعة، اشي فاخر على الآخر` (Literal: "The burger is a cutting machine...")
+* **The Result:** JorSenti-LoRA successfully maps the Ammani semantic context, scoring all of them with High Positive Confidence.
 
-![Reverse Meaning Slang 1](Screenshot%202026-04-08%20174542.png)
-![Reverse Meaning Slang 2](Screenshot%202026-04-08%20174856.png)
-![Reverse Meaning Slang 3](Screenshot%202026-04-08%20174834.png)
+![Reverse Meaning Slang 1]<img width="1907" height="813" alt="image" src="https://github.com/user-attachments/assets/e7dedb55-c62a-4185-8dd8-0476f565beb0" />
 
-### Case Study 2: Sarcasm Detection
-Sarcasm is the ultimate test for NLP because the vocabulary is positive but the human intent is negative. 
-* **The Test:** `يسلم ايديكم عالاكل البارد، عنجد ريحتوني من النفخ عليه` (Literal: "Bless your hands for the cold food, really saved me from blowing on it.")
-* **The Result:** The model pierces through the fake praise and correctly identifies the core complaint, grading it as Negative.
+![Reverse Meaning Slang 3]<img width="1919" height="865" alt="Screenshot 2026-04-08 174856" src="https://github.com/user-attachments/assets/5696be00-34be-42b7-a8a1-e067e67c99d2" />
 
-![Sarcasm Detection](Screenshot%202026-04-08%20173238.png)
 
-### Case Study 3: The "Cold Context" Validation
+### Case Study 2: The "Cold Context" Validation
 Proof that our targeted data augmentation (Innovation #3) successfully rewired the model's understanding of temperature modifiers.
-* **Negative Context:** `البطاطا باردة ومجلدة` (Cold fries) ➡️ **Negative** 🔴
-* **Positive Context:** `عصير برتقال بارد` (Cold orange juice) ➡️ **Positive** 🟢
+* **Negative Context:** `البطاطا باردة ومجلدة مش راضية تتاكل` (Cold and frozen fries) ➡️ **Negative** 🔴
+* **Positive Context:** `عصير برتقال بارد يسرح عالقلب` (Cold orange juice) ➡️ **Positive** 🟢
+* **Positive Context:** `البوظة وصلت باردة وبتجنن` (Cold ice cream) ➡️ **Positive** 🟢
 
-![Cold Fries](Screenshot%202026-04-08%20174344.png)
-![Cold Juice](Screenshot%202026-04-08%20174447.png)
-![Cold Ice Cream](Screenshot%202026-04-08%20174423.png)
+![Cold Fries]<img width="1919" height="869" alt="image" src="https://github.com/user-attachments/assets/3ddbebac-7683-4536-8350-26f798286bbb" />
 
-### Case Study 4: Rescuing the "Ammani Shrug" (Neutral Class)
-Proving the success of our Scalpel Weighted Loss function. The model accurately identifies hard-to-impress, middle-ground reviews instead of artificially inflating its score by guessing Positive.
-* **The Test:** `عادي، يعني مو بطال` (Normal, not bad).
-* **The Result:** Correctly identified as Neutral, proving the gradient penalty worked.
+![Cold Juice]<img width="1918" height="824" alt="image" src="https://github.com/user-attachments/assets/c2381cd5-3b02-4a03-87d2-d69c80a5cf9d" />
 
-![Neutral Example 1](Screenshot%202026-04-08%20173130.png)
-![Neutral Example 2](Screenshot%202026-04-08%20173218.png)
-![Neutral Example 3](Screenshot%202026-04-08%20174944.png)
+![Cold Ice Cream]<img width="1919" height="871" alt="Screenshot 2026-04-08 173218" src="https://github.com/user-attachments/assets/7977fc7a-4225-40d7-afe1-8af41b8c4836" />
+
+
+### Case Study 3: Rescuing the "Ammani Shrug" (Neutral Class)
+Proving the success of our Scalpel Weighted Loss function. The model accurately identifies hard-to-impress, middle-ground, and purely factual reviews instead of artificially inflating its score by guessing Positive or Negative.
+* **The Test:** `التوصيل نص نص بس الاكل زاكي` (the delivery is fine but the food was delicous).
+* **The Test:** `الاكل منيح بس السعر غالي شوي وما بشبع` (Food is good but expensive and not filling).
+* **The Result:** Correctly identified as Neutral across the board, proving the gradient penalty worked.
+
+![Neutral Example 1]<img width="1919" height="874" alt="Screenshot 2026-04-08 174447" src="https://github.com/user-attachments/assets/3662ee57-bd85-4c0d-845f-c20330080f4b" />
+![Neutral Example 2]<img width="1919" height="876" alt="Screenshot 2026-04-08 174344" src="https://github.com/user-attachments/assets/e46cf8c9-844b-4e5d-a785-fc3725f084db" />
 
 ---
 
