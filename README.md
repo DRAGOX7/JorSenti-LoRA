@@ -7,7 +7,7 @@
 [![Docker](https://img.shields.io/badge/Docker-Optimized-2496ED?style=for-the-badge&logo=docker&logoColor=white)]()
 
 **Project Milestone:** End-to-End MLOps & Research Phase  
-**Developed by:** The Debuggers (Jordan University of Science & Technology)
+**Developed by:** Abdullah Aljafari (Jordan University of Science & Technology)
 
 ---
 

@@ -7,7 +7,7 @@
 ![Streamlit](https://img.shields.io/badge/Streamlit-Live_UI-FF4B4B?logo=streamlit)
 
 **Project Milestone:** Research & Optimization Phase  
-**Developed by:** The Debuggers (Jordan University of Science & Technology)
+**Developed by:** Abdullah Aljafari (Jordan University of Science & Technology)
 
 ---
 
